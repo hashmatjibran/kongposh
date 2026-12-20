@@ -1,0 +1,152 @@
+
+.camera-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow: hidden;
+  background: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camera-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camera-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: brightness(0.85) contrast(1.1);
+  will-change: transform;
+}
+.camera-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at center,
+      transparent 15%,
+      rgba(0, 0, 0, 0.35) 55%,
+      #000 100%
+    );
+  pointer-events: none;
+}
+
+.camera-brand {
+  position: relative;
+  z-index: 2;
+  color: #f4eee5;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  letter-spacing: 0.12em;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 4px 30px #000;
+}
+
+.camera-brand span {
+  display: block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.15em;
+  letter-spacing: 0.9em;
+  margin-top: 12px;
+}
+
+.camera-loading {
+  position: absolute;
+  bottom: 12%;
+  color: #c6a77b;
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  z-index: 3;
+}
+
+.skip-intro {
+  position: absolute;
+  z-index: 5;
+  top: 35px;
+  right: 45px;
+  background: transparent;
+  border: 1px solid rgba(198, 167, 123, 0.65);
+  color: #f4eee5;
+  padding: 12px 22px;
+  border-radius: 40px;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.skip-intro:hover {
+  background: #c6a77b;
+  color: #080808;
+}
+
+.skip-intro span {
+  margin-left: 10px;
+}
+
+.camera-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: white;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .camera-brand {
+    font-size: 2.5rem;
+  }
+
+  .camera-image {
+    object-position: center;
+  }
+
+  .skip-intro {
+    top: 20px;
+    right: 20px;
+    padding: 10px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camera-image {
+    animation: none;
+  }
+}
+
+.camera-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.intro-logo {
+  width: clamp(150px, 22vw, 270px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 25px rgba(0,0,0,.5));
+}
+
+@media (max-width: 600px) {
+  .intro-logo {
+    width: 190px;
+  }
+}
+
+.intro-logo{
+    border-radius: 50%;
+    border: 2px solid #c6a77b;
+    opacity: 0.7;
+}

@@ -1,0 +1,238 @@
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 12px 0;
+  transition: background .35s ease, padding .35s ease;
+  background: transparent;
+}
+
+.navbar-scrolled {
+  background: rgba(5, 5, 5, .94);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  padding: 5px 0;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.navbar-logo {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  display: block;
+}
+
+.navbar-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text);
+}
+
+.navbar-brand-text strong {
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: .22em;
+  font-weight: 500;
+}
+
+.navbar-brand-text small {
+  color: var(--accent);
+  font-size: 9px;
+  letter-spacing: .55em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 38px);
+  
+}
+
+
+.nav-links a {
+    font-family: "lato", sans-serif;
+  color: rgba(255,255,255,.8);
+  text-decoration: none;
+  font-size: 0.65rem;
+  letter-spacing: .17em;
+  transition: color .3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-cta,
+.nav-mobile-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  color: #fff;
+  border: 1px solid rgba(255,133,23,.7);
+  font-size: 9px;
+  letter-spacing: .15em;
+  text-decoration: none;
+  transition: .3s ease;
+}
+
+.nav-cta:hover {
+  color: #080808;
+  background: var(--accent);
+}
+
+.nav-mobile-cta,
+.nav-toggle {
+  display: none;
+}
+
+@media (max-width: 850px) {
+  .navbar {
+    padding: 8px 0;
+  }
+
+  .navbar-logo {
+    width: 58px;
+    height: 58px;
+  }
+
+  .navbar-brand-text strong {
+    font-size: 13px;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1002;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .nav-links {
+    position: fixed;
+    inset: 0;
+    background: #080609;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 100px 12%;
+    gap: 30px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: .35s ease;
+  }
+
+  .nav-links.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-links a {
+    font-family: "lato", sans-serif;
+    font-weight: 400;
+    font-size: 35px;
+    letter-spacing: .03em;
+  }
+
+  .nav-links .nav-mobile-cta {
+    display: inline-flex;
+    font-family: var(--font-body);
+    font-size: 10px;
+    margin-top: 15px;
+  }
+}
+
+.navbar-logo{
+    border-radius: 50% !important;
+    object-fit: cover;
+
+}
+
+
+
+
+/* NAV LINK GLOW EFFECT */
+
+.nav-links a {
+  position: relative;
+  transition: color .35s ease, text-shadow .35s ease;
+}
+
+/* Animated underline */
+.nav-links a:not(.nav-mobile-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -9px;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    #a52cff,
+    #e34bb5,
+    #ff8517
+  );
+  box-shadow: 0 0 8px rgba(165, 44, 255, .7);
+  transition: width .35s ease;
+}
+
+/* Hover glow */
+.nav-links a:not(.nav-mobile-cta):hover {
+  color: #fff;
+  text-shadow:
+    0 0 5px rgba(165, 44, 255, .8),
+    0 0 14px rgba(255, 133, 23, .45);
+}
+
+.nav-links a:not(.nav-mobile-cta):hover::after {
+  width: 100%;
+}
+
+/* Mobile menu glow */
+@media (max-width: 850px) {
+  .nav-links a:not(.nav-mobile-cta)::after {
+    bottom: -5px;
+  }
+
+  .nav-links a:not(.nav-mobile-cta):hover {
+    color: #ffb15c;
+  }
+}
+
+
+.nav-cta:hover {
+  box-shadow:
+    0 0 10px rgba(165, 44, 255, .35),
+    0 0 22px rgba(255, 133, 23, .25);
+}
